@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CYNKqi8rgwy8gB+oZiN1Opx+ZR2A9LG4FThUN92FYUA='; style-src 'unsafe-inline'; img-src blob: data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C773gHklBtPnaUlwfAx2b1OobpoAjB0pU2AHJdha0/c='; style-src 'unsafe-inline'; img-src blob: data:; connect-src https://docs.google.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ma carte de golf</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -87,6 +87,6 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.a==='cop'){try{await navigator.clipboard.writeText(msg());$('e').textContent='Carte copiée. Collez-la dans votre message.'}catch{$('e').innerHTML='<textarea readonly></textarea>';$('e').firstChild.value=msg();$('e').firstChild.select()}}
  else if(d.a==='col'){if(lire($('z').value))dessine();else $('e').textContent='Ce message ne contient pas de carte.'}});
 document.addEventListener('change',e=>{const f=e.target.files?.[0];if(e.target.id!=='ph'||!f)return;if(PH)URL.revokeObjectURL(PH.u);PH={u:URL.createObjectURL(f),f:new File([f],'carte-golf.jpg',{type:f.type||'image/jpeg'})};vue='photo';dessine();scrollTo(0,0)});
-const go=()=>{if(lire(location.hash))dessine();else if(!C)dessine()};addEventListener('hashchange',go);go();
+const go=()=>{if(lire(location.hash)||/^\?g1\./.test(location.search)&&lire(location.search))dessine();else if(!C)dessine()};addEventListener('hashchange',go);go();
 }
 </script></body></html>
